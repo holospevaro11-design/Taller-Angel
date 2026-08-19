@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taller Mecánico Ángel Jesús González Muñoz | Granada</title>
+<meta name="description" content="Taller Mecánico Ángel Jesús González Muñoz en Granada. Mecánica rápida, diagnosis electrónica, mantenimiento, pre-ITV y climatización. Pide cita por WhatsApp.">
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --antracita: #16191d;
+    --antracita-2: #1e2227;
+    --azul-mecanico: #1b5fae;
+    --azul-mecanico-claro: #2f7fdb;
+    --azul-mecanico-oscuro: #123f78;
+    --whatsapp: #25d366;
+    --whatsapp-oscuro: #1ea952;
+    --gris-claro: #f4f5f7;
+    --gris-texto: #5b636e;
+    --oro: #f5b301;
+    --blanco: #ffffff;
+  }
+
+  *{ scroll-behavior: smooth; }
+
+  body{
+    font-family: 'Inter', sans-serif;
+    color: #262b31;
+    background-color: var(--blanco);
+  }
+
+  h1, h2, h3, h4, .font-display{
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  a{ text-decoration: none; }
+
+  :focus-visible{
+    outline: 3px solid var(--azul-mecanico-claro);
+    outline-offset: 2px;
+  }
+
+  /* ===== NAVBAR ===== */
+  .navbar-taller{
+    background-color: var(--antracita);
+    border-bottom: 3px solid var(--azul-mecanico);
+  }
+  .navbar-taller .navbar-brand{
+    font-family: 'Oswald', sans-serif;
+    color: var(--blanco);
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: 0.03em;
+    line-height: 1.1;
+  }
+  .navbar-taller .navbar-brand small{
+    display:block;
+    font-family: 'Inter', sans-serif;
+    text-transform: none;
+    color: var(--azul-mecanico-claro);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  .navbar-taller .nav-link{
+    color: #d7dade;
+    font-weight: 500;
+    font-size: 0.92rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.6rem 1rem !important;
+  }
+  .navbar-taller .nav-link:hover,
+  .navbar-taller .nav-link:focus{
+    color: var(--azul-mecanico-claro);
+  }
+  .btn-llamar-nav{
+    background-color: var(--azul-mecanico);
+    color: var(--blanco);
+    font-weight: 600;
+    border-radius: 6px;
+    padding: 0.5rem 1.1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    border: none;
+  }
+  .btn-llamar-nav:hover{
+    background-color: var(--azul-mecanico-claro);
+    color: var(--blanco);
+  }
+  .navbar-toggler{
+    border-color: rgba(255,255,255,0.35);
+  }
+  .navbar-toggler-icon{
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255,255,255,0.9)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    background: linear-gradient(135deg, var(--antracita) 0%, #22262c 55%, var(--antracita-2) 100%);
+    position: relative;
+    overflow: hidden;
+    padding-top: 5.5rem;
+    padding-bottom: 6.5rem;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+      radial-gradient(circle at 85% 20%, rgba(47,127,219,0.18) 0%, transparent 45%),
+      radial-gradient(circle at 10% 90%, rgba(47,127,219,0.10) 0%, transparent 40%);
+    pointer-events:none;
+  }
+  .hero .eyebrow{
+    color: var(--azul-mecanico-claro);
+    font-family: 'Oswald', sans-serif;
+    letter-spacing: 0.2em;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .hero h1{
+    color: var(--blanco);
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5vw, 3.4rem);
+    line-height: 1.12;
+  }
+  .hero h1 .subrayado{
+    box-shadow: inset 0 -0.28em 0 rgba(47,127,219,0.55);
+  }
+  .hero p.lead{
+    color: #b7bcc3;
+    font-size: 1.08rem;
+    max-width: 32rem;
+  }
+  .hero-badges{
+    color:#9aa0a8;
+    font-size:0.85rem;
+  }
+  .hero-badges i{ color: var(--azul-mecanico-claro); }
+
+  .btn-whatsapp{
+    background-color: var(--whatsapp);
+    color: var(--blanco);
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.85rem 1.6rem;
+    font-size: 1rem;
+    border: none;
+    box-shadow: 0 8px 20px -6px rgba(37,211,102,0.55);
+  }
+  .btn-whatsapp:hover{
+    background-color: var(--whatsapp-oscuro);
+    color: var(--blanco);
+  }
+  .btn-llamar-hero{
+    background-color: transparent;
+    color: var(--blanco);
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.85rem 1.6rem;
+    font-size: 1rem;
+    border: 2px solid rgba(255,255,255,0.35);
+  }
+  .btn-llamar-hero:hover{
+    border-color: var(--azul-mecanico-claro);
+    color: var(--azul-mecanico-claro);
+  }
+
+  /* Franja de "vía de taller" -- elemento de firma */
+  .chevron-strip{
+    height: 26px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--azul-mecanico) 0px, var(--azul-mecanico) 22px,
+      var(--antracita-2) 22px, var(--antracita-2) 44px
+    );
+  }
+
+  /* ===== SECCIONES ===== */
+  section{ padding: 5rem 0; }
+  .section-eyebrow{
+    color: var(--azul-mecanico);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    font-size: 0.8rem;
+    font-family: 'Oswald', sans-serif;
+  }
+  .section-title{
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+    color: var(--antracita);
+    margin-bottom: 0.75rem;
+  }
+  .section-sub{
+    color: var(--gris-texto);
+    max-width: 40rem;
+  }
+
+  .bg-gris-claro{ background-color: var(--gris-claro); }
+
+  /* ===== SERVICIOS ===== */
+  .card-servicio{
+    border: none;
+    border-radius: 14px;
+    background: var(--blanco);
+    box-shadow: 0 10px 30px -18px rgba(22,25,29,0.35);
+    padding: 2rem 1.6rem;
+    height: 100%;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-top: 4px solid transparent;
+  }
+  .card-servicio:hover{
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px -16px rgba(22,25,29,0.4);
+    border-top-color: var(--azul-mecanico);
+  }
+  .icono-servicio{
+    width: 58px;
+    height: 58px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--azul-mecanico), var(--azul-mecanico-claro));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size: 1.4rem;
+    margin-bottom: 1.1rem;
+  }
+  .card-servicio h3{
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--antracita);
+    margin-bottom: 0.6rem;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .card-servicio p{
+    color: var(--gris-texto);
+    font-size: 0.92rem;
+    margin-bottom: 0;
+  }
+
+  /* ===== OPINIONES ===== */
+  .card-opinion{
+    background: var(--blanco);
+    border-radius: 14px;
+    padding: 1.9rem;
+    height: 100%;
+    box-shadow: 0 10px 26px -18px rgba(22,25,29,0.3);
+    border: 1px solid #eceef1;
+  }
+  .estrellas{ color: var(--oro); font-size: 0.95rem; letter-spacing: 0.15em; }
+  .card-opinion p.texto{
+    color: #3b4149;
+    font-size: 0.95rem;
+    font-style: italic;
+    margin: 1rem 0 1.25rem;
+  }
+  .avatar-cliente{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--azul-mecanico-oscuro);
+    color: #fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Oswald', sans-serif;
+    font-weight:600;
+    flex-shrink:0;
+  }
+  .nombre-cliente{ font-weight: 600; color: var(--antracita); font-size: 0.92rem; }
+  .subt-cliente{ color: var(--gris-texto); font-size: 0.8rem; }
+
+  /* ===== CONTACTO ===== */
+  .panel-contacto{
+    background: var(--antracita);
+    border-radius: 16px;
+    padding: 2.2rem;
+    color: #fff;
+  }
+  .panel-contacto h3{
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 1.4rem;
+  }
+  .item-contacto{
+    display:flex;
+    gap: 0.9rem;
+    align-items:flex-start;
+    margin-bottom: 1.3rem;
+  }
+  .item-contacto .icono{
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(47,127,219,0.16);
+    color: var(--azul-mecanico-claro);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .item-contacto .titulo{
+    font-weight: 600;
+    font-size: 0.92rem;
+    margin-bottom: 0.15rem;
+    color: #fff;
+  }
+  .item-contacto .detalle{
+    color: #aeb3ba;
+    font-size: 0.88rem;
+    margin: 0;
+  }
+  .item-contacto a{ color: #aeb3ba; }
+  .item-contacto a:hover{ color: var(--azul-mecanico-claro); }
+
+  .form-contacto{
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 2.2rem;
+    box-shadow: 0 10px 30px -18px rgba(22,25,29,0.35);
+    border: 1px solid #eceef1;
+    height: 100%;
+  }
+  .form-contacto label{
+    font-weight: 600;
+    font-size: 0.86rem;
+    color: var(--antracita);
+    margin-bottom: 0.35rem;
+  }
+  .form-contacto .form-control{
+    border-radius: 8px;
+    border: 1px solid #dee1e5;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.94rem;
+  }
+  .form-contacto .form-control:focus{
+    border-color: var(--azul-mecanico-claro);
+    box-shadow: 0 0 0 0.2rem rgba(27,95,174,0.15);
+  }
+  .btn-enviar{
+    background-color: var(--azul-mecanico);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 8px;
+    padding: 0.75rem 1.4rem;
+    border: none;
+    width: 100%;
+  }
+  .btn-enviar:hover{ background-color: var(--azul-mecanico-oscuro); color:#fff; }
+
+  .mapa-embed{
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #eceef1;
+    box-shadow: 0 10px 30px -18px rgba(22,25,29,0.35);
+  }
+  .mapa-embed iframe{ width:100%; height: 260px; border:0; display:block; }
+
+  /* ===== FOOTER ===== */
+  footer{
+    background-color: var(--antracita);
+    color: #9aa0a8;
+    padding-top: 3rem;
+  }
+  footer h5{
+    color: #fff;
+    font-size: 1rem;
+    margin-bottom: 1.1rem;
+  }
+  footer .footer-brand{
+    font-family:'Oswald', sans-serif;
+    color:#fff;
+    font-weight:700;
+    font-size:1.05rem;
+  }
+  footer a.footer-link{
+    color: #9aa0a8;
+    font-size: 0.9rem;
+    display:block;
+    margin-bottom: 0.6rem;
+  }
+  footer a.footer-link:hover{ color: var(--azul-mecanico-claro); }
+  footer .redes a{
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    color:#fff;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    margin-right: 0.5rem;
+  }
+  footer .redes a:hover{ background: var(--azul-mecanico); }
+  .footer-bottom{
+    border-top: 1px solid rgba(255,255,255,0.08);
+    margin-top: 2.2rem;
+    padding: 1.2rem 0;
+    font-size: 0.82rem;
+  }
+
+  /* ===== BOTON FLOTANTE WHATSAPP ===== */
+  .whatsapp-float{
+    position: fixed;
+    bottom: 22px;
+    right: 22px;
+    width: 58px;
+    height: 58px;
+    background-color: var(--whatsapp);
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size: 1.6rem;
+    box-shadow: 0 10px 24px -6px rgba(37,211,102,0.7);
+    z-index: 1040;
+  }
+  .whatsapp-float:hover{ background-color: var(--whatsapp-oscuro); color:#fff; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ scroll-behavior: auto !important; transition: none !important; }
+  }
+
+  @media (max-width: 991.98px){
+    .navbar-taller .navbar-collapse{
+      background-color: var(--antracita);
+      margin-top: 0.75rem;
+      padding: 0.75rem 0.5rem;
+      border-radius: 8px;
+    }
+    .btn-llamar-nav{ display:inline-block; margin-top: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar navbar-expand-lg navbar-taller sticky-top py-2">
+  <div class="container">
+    <a class="navbar-brand" href="#inicio">
+      <i class="fa-solid fa-gear me-1" style="color: var(--azul-mecanico-claro);"></i>
+      Taller Ángel Jesús<br>
+      <small>González Muñoz &mdash; Mecánica en Granada</small>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menuPrincipal">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" href="#servicios">Servicios</a></li>
+        <li class="nav-item"><a class="nav-link" href="#opiniones">Opiniones</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+        <li class="nav-item ms-lg-3">
+          <a class="btn-llamar-nav" href="tel:+34958160156">
+            <i class="fa-solid fa-phone me-1"></i> Llamar ahora
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<header id="inicio" class="hero">
+  <div class="container position-relative">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <div class="eyebrow mb-3">TALLER DE CONFIANZA EN GRANADA &middot; PRESUPUESTO SIN COMPROMISO</div>
+        <h1 class="mb-4">Tu vehículo en las <span class="subrayado">mejores manos</span></h1>
+        <p class="lead mb-4">Mecánica rápida, diagnosis electrónica y mantenimiento del automóvil en el centro de Granada, con seriedad, precisión y precios claros. Diagnóstico honesto y trabajo garantizado.</p>
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="https://wa.me/34686495842?text=Hola%2C%20quiero%20pedir%20cita%20en%20el%20taller" target="_blank" rel="noopener" class="btn-whatsapp">
+            <i class="fa-brands fa-whatsapp me-2"></i>Pedir cita por WhatsApp
+          </a>
+          <a href="tel:+34958160156" class="btn-llamar-hero">
+            <i class="fa-solid fa-phone me-2"></i>Llamar ahora
+          </a>
+        </div>
+        <div class="hero-badges d-flex flex-wrap gap-4">
+          <span><i class="fa-solid fa-shield-halved me-2"></i>Reparaciones garantizadas</span>
+          <span><i class="fa-solid fa-clock me-2"></i>Entrega puntual</span>
+          <span><i class="fa-solid fa-euro-sign me-2"></i>Presupuesto cerrado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="chevron-strip" role="presentation" aria-hidden="true"></div>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width: 42rem;">
+      <div class="section-eyebrow mb-2">QUÉ HACEMOS</div>
+      <h2 class="section-title">Servicios del taller</h2>
+      <p class="section-sub mx-auto">Contamos con la maquinaria y experiencia necesaria para cubrir todo el mantenimiento de tu vehículo bajo un mismo techo.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card-servicio">
+          <div class="icono-servicio"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+          <h3>Mecánica rápida y mantenimiento</h3>
+          <p>Cambios de aceite y filtros, correas de distribución, embrague y puesta a punto integral de tu vehículo, sin esperas innecesarias.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-servicio">
+          <div class="icono-servicio"><i class="fa-solid fa-laptop-code"></i></div>
+          <h3>Diagnosis electrónica avanzada</h3>
+          <p>Equipos de diagnosis multimarca para detectar averías electrónicas y testigos en el cuadro con precisión.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-servicio">
+          <div class="icono-servicio"><i class="fa-solid fa-clipboard-check"></i></div>
+          <h3>Pre-ITV y revisiones oficiales</h3>
+          <p>Revisamos tu coche antes de la inspección técnica para que la pases a la primera, sin sorpresas.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-servicio">
+          <div class="icono-servicio"><i class="fa-solid fa-car-burst"></i></div>
+          <h3>Frenos, amortiguadores y neumáticos</h3>
+          <p>Sustitución de pastillas y discos, amortiguadores y neumáticos, con equilibrado y alineación incluidos.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-servicio">
+          <div class="icono-servicio"><i class="fa-solid fa-snowflake"></i></div>
+          <h3>Climatización y carga de aire acondicionado</h3>
+          <p>Recarga de gas, revisión de fugas y desinfección del circuito para que el clima siempre acompañe.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-servicio" style="border-top:4px solid var(--azul-mecanico);">
+          <div class="icono-servicio"><i class="fa-solid fa-comments"></i></div>
+          <h3>¿No ves tu avería aquí?</h3>
+          <p>Cuéntanos qué le pasa a tu coche y te decimos sin compromiso cómo podemos ayudarte.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OPINIONES ===== -->
+<section id="opiniones" class="bg-gris-claro">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width: 42rem;">
+      <div class="section-eyebrow mb-2">LO QUE DICEN NUESTROS CLIENTES</div>
+      <h2 class="section-title">Opiniones reales</h2>
+      <p class="section-sub mx-auto">La confianza se gana coche a coche. Esto es lo que nos cuentan quienes ya han pasado por el taller.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="card-opinion">
+          <div class="estrellas">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="texto">"Llevé el coche por un ruido raro en los frenos y me lo explicaron todo con calma antes de tocar nada. Precio muy justo y coche listo el mismo día."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar-cliente">MR</div>
+            <div>
+              <div class="nombre-cliente">Marta R.</div>
+              <div class="subt-cliente">Cliente habitual</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-opinion">
+          <div class="estrellas">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="texto">"Se me encendió el testigo del motor de un día para otro. Me lo diagnosticaron rápido y no me cobraron de más por urgencia. Muy recomendable."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar-cliente">JL</div>
+            <div>
+              <div class="nombre-cliente">Javier L.</div>
+              <div class="subt-cliente">Furgoneta de trabajo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="card-opinion">
+          <div class="estrellas">
+            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+          </div>
+          <p class="texto">"Pasé la pre-ITV antes de la revisión oficial y detectaron una luz que no llevaba bien graduada. Me ahorraron un viaje perdido, gente seria."</p>
+          <div class="d-flex align-items-center gap-3">
+            <div class="avatar-cliente">CP</div>
+            <div>
+              <div class="nombre-cliente">Carmen P.</div>
+              <div class="subt-cliente">Cliente desde 2019</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO ===== -->
+<section id="contacto">
+  <div class="container">
+    <div class="text-center mx-auto mb-5" style="max-width: 42rem;">
+      <div class="section-eyebrow mb-2">HABLEMOS</div>
+      <h2 class="section-title">Contacto y ubicación</h2>
+      <p class="section-sub mx-auto">Pásate por el taller, llámanos o escríbenos por WhatsApp. Te atendemos encantados.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <div class="panel-contacto mb-4">
+          <h3>Datos del taller</h3>
+
+          <div class="item-contacto">
+            <div class="icono"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="titulo">Teléfono</div>
+              <p class="detalle"><a href="tel:+34958160156">958 16 01 56</a></p>
+            </div>
+          </div>
+
+          <div class="item-contacto">
+            <div class="icono"><i class="fa-brands fa-whatsapp"></i></div>
+            <div>
+              <div class="titulo">WhatsApp</div>
+              <p class="detalle"><a href="https://wa.me/34686495842" target="_blank" rel="noopener">686 49 58 42 &mdash; Pedir cita directa</a></p>
+            </div>
+          </div>
+
+          <div class="item-contacto">
+            <div class="icono"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="titulo">Dirección</div>
+              <p class="detalle">Calle Dr. Fermín Garrido, 8-12<br>18012 Granada, España</p>
+            </div>
+          </div>
+
+          <div class="item-contacto mb-0">
+            <div class="icono"><i class="fa-solid fa-clock"></i></div>
+            <div>
+              <div class="titulo">Horario</div>
+              <p class="detalle">Lunes a Viernes: 8:30 &ndash; 14:00 y 16:00 &ndash; 19:30<br>Sábados: 9:00 &ndash; 13:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa-embed">
+          <iframe src="https://www.google.com/maps?q=Calle+Dr.+Fermín+Garrido,+12,+18012+Granada,+España&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Ubicación del taller en Calle Dr. Fermín Garrido, Granada"></iframe>
+        </div>
+      </div>
+
+      <div class="col-lg-7">
+        <div class="form-contacto">
+          <h3 class="mb-1" style="font-size:1.1rem; color:var(--antracita); text-transform:none;">Escríbenos</h3>
+          <p class="section-sub mb-4">Cuéntanos qué necesita tu vehículo y te contestamos lo antes posible.</p>
+          <form>
+            <div class="mb-3">
+              <label for="nombre" class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="mb-3">
+              <label for="telefono" class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" id="telefono" placeholder="Tu número de teléfono" required>
+            </div>
+            <div class="mb-4">
+              <label for="mensaje" class="form-label">Mensaje</label>
+              <textarea class="form-control" id="mensaje" rows="4" placeholder="Cuéntanos qué le pasa a tu vehículo..." required></textarea>
+            </div>
+            <button type="submit" class="btn-enviar">
+              <i class="fa-solid fa-paper-plane me-2"></i>Enviar mensaje
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="footer-brand mb-3">
+          <i class="fa-solid fa-gear me-2" style="color: var(--azul-mecanico-claro);"></i>
+          Taller Ángel Jesús González Muñoz
+        </div>
+        <p class="mb-3" style="font-size:0.9rem;">Taller mecánico en Granada especializado en mecánica rápida, diagnosis electrónica, mantenimiento y pre-ITV.</p>
+        <div class="redes">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="https://wa.me/34686495842" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Enlaces</h5>
+        <a class="footer-link" href="#inicio">Inicio</a>
+        <a class="footer-link" href="#servicios">Servicios</a>
+        <a class="footer-link" href="#opiniones">Opiniones</a>
+        <a class="footer-link" href="#contacto">Contacto</a>
+      </div>
+      <div class="col-6 col-lg-3">
+        <h5>Servicios</h5>
+        <a class="footer-link" href="#servicios">Mecánica general</a>
+        <a class="footer-link" href="#servicios">Diagnosis electrónica</a>
+        <a class="footer-link" href="#servicios">Pre-ITV</a>
+        <a class="footer-link" href="#servicios">Climatización</a>
+      </div>
+      <div class="col-lg-3">
+        <h5>Contacto rápido</h5>
+        <a class="footer-link" href="tel:+34958160156"><i class="fa-solid fa-phone me-2"></i>958 16 01 56</a>
+        <a class="footer-link" href="https://wa.me/34686495842" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp me-2"></i>686 49 58 42</a>
+        <a class="footer-link" href="#contacto"><i class="fa-solid fa-location-dot me-2"></i>C/ Dr. Fermín Garrido, 8-12, Granada</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+      <span>&copy; 2026 Taller Mecánico Ángel Jesús González Muñoz. Todos los derechos reservados.</span>
+      <span>Granada, España</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Botón flotante de WhatsApp -->
+<a href="https://wa.me/34686495842?text=Hola%2C%20quiero%20pedir%20cita%20en%20el%20taller" target="_blank" rel="noopener" class="whatsapp-float" aria-label="Contactar por WhatsApp">
+  <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Bootstrap 5 JS Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
